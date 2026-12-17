@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MISS NIQOBIE — Luxury Elegance Modest Syari Classy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'WednesdayAdventure';
+      src: url('WednesdayAdventure_112137.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #FFFFFF;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      background-color: #2b101c;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .video-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .video-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(48, 12, 28, 0.45) 0%, rgba(25, 7, 16, 0.78) 100%);
+      z-index: -1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      padding: 44px 20px 85px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+      border: 3px solid rgba(255, 192, 217, 0.92);
+      box-shadow: 0 8px 25px rgba(232, 67, 147, 0.4);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .tagline-list {
+      font-family: 'WednesdayAdventure', 'Playfair Display', serif;
+      font-size: 22px;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 118px;
+    }
+
+    .tagline-item {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUpItem 0.8s ease forwards;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .tagline-item:nth-child(1) { animation-delay: 0.3s; }
+    .tagline-item:nth-child(2) { animation-delay: 1.0s; }
+    .tagline-item:nth-child(3) { animation-delay: 1.7s; }
+    .tagline-item:nth-child(4) { animation-delay: 2.4s; }
+
+    @keyframes fadeUpItem {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .glass-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .glass-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .glass-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.30);
+    }
+
+    .section-copy {
+      margin: 26px 0 14px;
+      padding: 0 6px;
+    }
+
+    .section-copy h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .section-copy p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .carousel {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scroll-snap-type: x mandatory;
+      text-align: left;
+    }
+
+    .carousel::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .carousel::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.38);
+      border-radius: 10px;
+    }
+
+    .product-card {
+      flex: 0 0 235px;
+      scroll-snap-align: start;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .product-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .product-card p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 14px;
+    }
+
+    .pink-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #E84393;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 24px;
+      box-shadow: 0 4px 14px rgba(232, 67, 147, 0.45);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .pink-btn:hover {
+      background: #D63080;
+      transform: scale(1.02);
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 99;
+      background: rgba(232, 67, 147, 0.92);
+      color: #FFFFFF;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 50px;
+      padding: 10px 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .music-btn.playing {
+      animation: pulseMusic 1.8s infinite;
+    }
+
+    @keyframes pulseMusic {
+      0% { box-shadow: 0 0 0 0 rgba(232, 67, 147, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(232, 67, 147, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(232, 67, 147, 0); }
+    }
+
+    .footer {
+      margin-top: 34px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+  </style>
+</head>
+<body>
+
+  <video class="video-bg" autoplay muted loop playsinline>
+    <source src="VIDEOBACKGROUND.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div>
+
+  <audio id="bgMusic" loop>
+    <source src="sholli-ala-muhammad.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicToggle" class="music-btn" onclick="toggleMusic()">
+    ♪ Putar Sholawat
+  </button>
+
+  <main class="container">
+    <div class="avatar">
+      <img src="NAMABRAND.jpg" alt="Logo Miss Niqobie">
+    </div>
+
+    <h1>MISS NIQOBIE</h1>
+
+    <div class="tagline-list">
+      <div class="tagline-item">luxury</div>
+      <div class="tagline-item">elegance</div>
+      <div class="tagline-item">modest</div>
+      <div class="tagline-item">syari classy</div>
+    </div>
+
+    <div class="glass-links">
+      <a class="glass-btn" href="https://wa.me/628999840011?text=Assalamualaikum%20Admin%20Miss%20Niqobie%2C%20saya%20ingin%20bertanya%20seputar%20koleksi" target="_blank" rel="noopener">
+        ✦ WhatsApp Admin Resmi
+      </a>
+      <a class="glass-btn" href="https://instagram.com/miss_niqobie" target="_blank" rel="noopener">
+        ✦ Instagram @miss_niqobie
+      </a>
+    </div>
+
+    <section class="section-copy">
+      <h2>Exclusive Collection</h2>
+      <p>Geser untuk melihat koleksi abaya &amp; niqab elegan kami. Klik tombol di bawah foto untuk pemesanan langsung.</p>
+    </section>
+
+    <div class="carousel">
+      <article class="product-card">
+        <div>
+          <img src="PRODUK1.jpg" alt="Miss Niqobie Signature 01">
+          <h3>Miss Niqobie Signature 01</h3>
+          <p>Set abaya &amp; niqab hitam eksklusif dengan detail kancing manis dan potongan syar'i anggun.</p>
+        </div>
+        <a class="pink-btn" href="https://wa.me/628999840011?text=Assalamualaikum%20Admin%2C%20saya%20ingin%20order%20Miss%20Niqobie%20Signature%2001" target="_blank" rel="noopener">
+          Lihat Katalog &amp; Order
+        </a>
+      </article>
+
+      <article class="product-card">
+        <div>
+          <img src="PRODUK2.jpg" alt="Miss Niqobie Signature 02">
+          <h3>Miss Niqobie Signature 02</h3>
+          <p>Desain klasik nan mewah dengan bahan jatuh yang nyaman dan berkelas untuk setiap momen.</p>
+        </div>
+        <a class="pink-btn" href="https://wa.me/628999840011?text=Assalamualaikum%20Admin%2C%20saya%20ingin%20order%20Miss%20Niqobie%20Signature%2002" target="_blank" rel="noopener">
+          Lihat Katalog &amp; Order
+        </a>
+      </article>
+    </div>
+
+    <section class="section-copy">
+      <h2>Contact &amp; Order</h2>
+      <p>WhatsApp: 0899-9840-011 • IG: @miss_niqobie</p>
+    </section>
+
+    <footer class="footer">
+      © 2026 MISS NIQOBIE. All rights reserved.
+    </footer>
+  </main>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicToggle');
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        btn.innerHTML = '♪ Putar Sholawat';
+        btn.classList.remove('playing');
+      } else {
+        music.play();
+        btn.innerHTML = '❚❚ Jeda Sholawat';
+        btn.classList.add('playing');
+      }
+      isPlaying = !isPlaying;
+    }
+
+    document.body.addEventListener('click', function initAudio(e) {
+      if (e.target.id !== 'musicToggle' && !isPlaying) {
+        music.play().then(() => {
+          isPlaying = true;
+          btn.innerHTML = '❚❚ Jeda Sholawat';
+          btn.classList.add('playing');
+        }).catch(() => {});
+      }
+      document.body.removeEventListener('click', initAudio);
+    }, { once: true });
+  </script>
+</body>
+</html>
